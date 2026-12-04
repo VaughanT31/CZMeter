@@ -73,6 +73,7 @@ Automatic logging is off unless you turn it on. When CZ Meter starts the log, it
 | `/cz new` | Open another window |
 | `/cz lock` | Lock or unlock every window |
 | `/cz test` | Test bars on or off |
+| `/cz report` | Post the first window's top 5 to group chat (`/cz report guild 10`, `say 3`); also **Report to chat** in the window menu |
 
 ## Good to know
 

@@ -12,6 +12,7 @@ CZ Meter answers to `/cz` and `/czmeter`.
 | `/cz lock` | Lock or unlock every window |
 | `/cz test` | Test bars on or off |
 | `/cz pb` | Your personal bests for the spec you're in |
+| `/cz report` | Post the first window's top 5 to group chat (`/cz report guild 10`, `say 3` and so on) |
 | `/cz help` | The list of commands |
 
 ---

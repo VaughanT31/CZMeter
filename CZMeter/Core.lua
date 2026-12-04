@@ -245,6 +245,7 @@ local HELP = {
   "/cz lock  lock or unlock every window",
   "/cz test  fill the windows with test bars",
   "/cz pb  your personal bests for this spec",
+  "/cz report [group|guild|say] [1-10]  post the first window's top players to chat",
 }
 
 SLASH_CZMETER1 = "/cz"
@@ -273,6 +274,15 @@ SlashCmdList.CZMETER = function(msg)
         print(PREFIX .. "  " .. line)
       end
     end
+  elseif cmd == "report" or cmd:match("^report ") then
+    -- /cz report [group|guild|say] [count], from the first window
+    local where, count = "group", 5
+    for word in cmd:gmatch("%S+") do
+      if word == "guild" or word == "say" or word == "group" then where = word end
+      if tonumber(word) then count = math.max(1, math.min(10, math.floor(tonumber(word)))) end
+    end
+    local first = Window.List()[1]
+    if first then Window.Report(first, where, count) end
   elseif cmd == "test" then
     ns.SetTestMode(not ns.testMode)
     print(PREFIX .. (ns.testMode and "test bars on." or "test bars off."))

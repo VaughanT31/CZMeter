@@ -818,24 +818,83 @@ local function CycleTop(w)
   RefreshControls(w)
 end
 
-local copyFrame
-local function ShowCopy(w)
-  if InCombatLockdown() and not ns.testMode then
-    print("|cfff59e3bCZ Meter|r: the numbers can be copied once combat ends.")
-    return
-  end
+-- The window's numbers as plain lines: a title, then one line per player.
+-- Stops at the first value the game keeps secret. max limits the players.
+local function NumberLines(w, max)
   local list, _, duration, metric = Data.Read(w.db)
   local title = metric.label
   if duration ~= nil and not issecret(duration) then title = title .. " (" .. ns.Clock(duration) .. ")" end
   local lines = { title }
   local shares = Data.Shares(list)
   for i, src in ipairs(list) do
+    if max and i > max then break end
     if issecret(src.totalAmount) then break end
     if src.totalAmount == nil or issecret(src.name) then break end
-    lines[#lines + 1] = string.format("%d. %s  %s%s", i, Ambiguate(src.name, "short"),
-      ns.Num(src.totalAmount), shares and string.format("  %.1f%%", shares[i]) or "")
+    local perSecond = ""
+    if metric.perSecond and Data.Plain(src.amountPerSecond) then
+      perSecond = " (" .. ns.Num(src.amountPerSecond) .. ")"
+    end
+    lines[#lines + 1] = string.format("%d. %s  %s%s%s", i, Ambiguate(src.name, "short"),
+      ns.Num(src.totalAmount), perSecond, shares and string.format("  %.1f%%", shares[i]) or "")
   end
-  ns.ShowText("Ctrl+C to copy, Esc to close", table.concat(lines, "\n"))
+  return lines
+end
+
+local copyFrame
+local function ShowCopy(w)
+  if InCombatLockdown() and not ns.testMode then
+    print("|cfff59e3bCZ Meter|r: the numbers can be copied once combat ends.")
+    return
+  end
+  ns.ShowText("Ctrl+C to copy, Esc to close", table.concat(NumberLines(w), "\n"))
+end
+
+-- Where "group" goes: instance chat in a group finder group, then raid, then party.
+local function GroupChannel()
+  if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
+  if IsInRaid() then return "RAID" end
+  if IsInGroup() then return "PARTY" end
+end
+
+local REPORT_CHANNELS = { { "group", "Group" }, { "guild", "Guild" }, { "say", "Say" } }
+Window.REPORT_CHANNELS = REPORT_CHANNELS
+local REPORT_COUNTS = { 3, 5, 10 }
+
+-- Posts the top players of a window to chat. Returns false with a reason
+-- printed when it can't.
+function Window.Report(w, where, count)
+  local prefix = "|cfff59e3bCZ Meter|r: "
+  if ns.testMode then
+    print(prefix .. "turn off test bars before reporting.")
+    return false
+  end
+  if InCombatLockdown() then
+    print(prefix .. "the numbers can be reported once combat ends.")
+    return false
+  end
+  if C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown() then
+    print(prefix .. "the game doesn't let addons post to chat right now (during a boss or a key). Try again after.")
+    return false
+  end
+  local channel
+  if where == "guild" then
+    if not IsInGuild() then print(prefix .. "you're not in a guild.") return false end
+    channel = "GUILD"
+  elseif where == "say" then
+    channel = "SAY"
+  else
+    channel = GroupChannel()
+    if not channel then print(prefix .. "you're not in a group.") return false end
+  end
+  local lines = NumberLines(w, count or 5)
+  if #lines < 2 then
+    print(prefix .. "nothing to report yet.")
+    return false
+  end
+  lines[1] = "CZ Meter: " .. lines[1]
+  local send = (C_ChatInfo and C_ChatInfo.SendChatMessage) or SendChatMessage
+  for _, line in ipairs(lines) do pcall(send, line, channel) end
+  return true
 end
 
 -- A shared text box: copy out, or paste in when onAccept is given.
@@ -949,6 +1008,13 @@ local function OpenWindowMenu(w, owner)
         end)
       end
       root:CreateButton("Copy these numbers", function() ShowCopy(w) end)
+    end
+    local report = root:CreateButton("Report to chat")
+    for _, entry in ipairs(REPORT_CHANNELS) do
+      local sub = report:CreateButton(entry[2])
+      for _, count in ipairs(REPORT_COUNTS) do
+        sub:CreateButton("Top " .. count, function() Window.Report(w, entry[1], count) end)
+      end
     end
     root:CreateButton("Clear meter history", function()
       if not InCombatLockdown() then StaticPopup_Show("CZMETER_RESET") end

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- **Report to chat:** the window menu (the cog) has **Report to chat**: pick Group, Guild or Say and the top 3, 5 or 10, and the window's numbers go to chat with each player's total, per second and share. Group picks instance, raid or party chat for you. Also `/cz report`, for example `/cz report guild 10`. It works out of combat, when the game lets addons post.
+- **Copy these numbers** now includes per second too.
+- **12.1.5 dropped:** patch 12.1.7 is live, so the addon no longer lists 12.1.5 as a supported version.
+
 ## 0.6.0
 
 - **Personal bests:** after each boss kill, your DPS (HPS as a healer) is saved against that boss, difficulty and spec, with the key level in Mythic+. Every dungeon boss counts on its own, not just the whole run. One chat line says whether you beat your best and by how much, your row's hover card and details show your best, and `/cz pb` lists them for the spec you're in.

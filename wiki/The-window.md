@@ -31,7 +31,13 @@ On a narrow window the toolbar goes compact, and the buttons that don't fit move
 
 ### The window menu
 
-The cog holds **Columns**, **Always show me**, **Clear meter history**, **New window**, **Lock**, **Ungroup**, **Close window** and **Options**.
+The cog holds **Columns**, **Always show me**, **Report to chat**, **Clear meter history**, **New window**, **Lock**, **Ungroup**, **Close window** and **Options**.
+
+### Report to chat
+
+**Report to chat** posts the window's numbers: pick **Group**, **Guild** or **Say**, then the top 3, 5 or 10. Each player gets one line with their total, per second and share. Group goes to instance chat in a group finder group, then raid, then party.
+
+It works out of combat. During a boss or a key the game may stop addons posting to chat; CZ Meter says so, and you can report once it's over. `/cz report` does the same for the first window, for example `/cz report guild 10`.
 
 ### Metrics
 
