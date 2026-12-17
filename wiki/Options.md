@@ -16,6 +16,8 @@ At the top, pick the **window you're editing**, and tick **Editing group** to ch
 - The minimap button
 - Show details when hovering a row
 - Personal best in chat after a kill
+- Training dummy results in chat
+- Run benchmark in chat after a key
 - Deaths in chat after a wipe
 - Create, lock, ungroup, close or delete windows
 

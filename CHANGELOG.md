@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- **Training dummy practice:** hit a training dummy for at least 20 seconds and, when the fight ends, one chat line gives your DPS, your best today and your best for the spec you're in, or says you just set a new best and by how much. `/cz dummy` lists your last 20 dummy fights for the spec, and `/cz dummy reset` clears them.
+- **Run benchmark:** after a timed or untimed Mythic+ key, one chat line puts your DPS (HPS as a healer) over the whole run against the top Warcraft Logs players of your spec in that dungeon, for example "your Fire Mage is 82% of the top Fire players there (usually at +19)". `/cz bench` shows the last one again. The numbers come with the addon and are refreshed with each update.
+- Both chat lines can be turned off on the Display page.
+
 ## 0.7.0
 
 - **Report to chat:** the window menu (the cog) has **Report to chat**: pick Group, Guild or Say and the top 3, 5 or 10, and the window's numbers go to chat with each player's total, per second and share. Group picks instance, raid or party chat for you. Also `/cz report`, for example `/cz report guild 10`. It works out of combat, when the game lets addons post.

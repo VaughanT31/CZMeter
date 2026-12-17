@@ -12,6 +12,8 @@ CZ Meter answers to `/cz` and `/czmeter`.
 | `/cz lock` | Lock or unlock every window |
 | `/cz test` | Test bars on or off |
 | `/cz pb` | Your personal bests for the spec you're in |
+| `/cz dummy` | Your training dummy fights for the spec you're in (`/cz dummy reset` clears them) |
+| `/cz bench` | Your last Mythic+ run against the top players of your spec |
 | `/cz report` | Post the first window's top 5 to group chat (`/cz report guild 10`, `say 3` and so on) |
 | `/cz help` | The list of commands |
 

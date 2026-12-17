@@ -16,6 +16,14 @@ After a fight, the details panel and the hover card compare the player with thei
 
 After each boss kill, CZ Meter saves your DPS (HPS as a healer) against that boss, difficulty and spec, with the key level in Mythic+. Every dungeon boss counts on its own, which a whole-run score doesn't show. One chat line after the kill says whether you beat your best and by how much, for example *new personal best on Altar Boss (Mythic Keystone): 1.5M DPS, up 25.0% from 1.2M*. Your own row's hover card and details show your best for the boss you last fought, and `/cz pb` lists your bests for the spec you're in. Wipes don't count. Turn the chat line off with **Personal best in chat after a kill** on the Display page.
 
+### Training dummy practice
+
+Hit a training dummy for at least 20 seconds and, when the fight ends, one chat line gives your DPS, your best today and your best for the spec you're in, for example *dummy: 1.1M DPS over 2:00. Best today 1.2M. Your best for Fire: 1.3M.* Beat your best and the line says so, and by how much. Fights under 20 seconds are shown but don't count for a best. `/cz dummy` lists your last 20 dummy fights for the spec, and `/cz dummy reset` clears them. Turn the chat line off with **Training dummy results in chat** on the Display page.
+
+### Run benchmark
+
+After a Mythic+ key, timed or not, one chat line puts your DPS (HPS as a healer) over the whole run against the top Warcraft Logs players of your spec in that dungeon, for example *your Fire Mage is 82% of the top Fire players there (usually at +19)*. It's a comparison with the best players, not a percentile, so 60 to 80% is a good run for most people, and the key level they usually play tells you how far up the ladder that is. The numbers come with the addon and are refreshed with each update. `/cz bench` shows the last one again. Turn it off with **Run benchmark in chat after a key** on the Display page.
+
 ### The header
 
 The player's spec, name in class colour, the metric and fight, and four numbers: **total**, **per second**, **share** of the group and **rank**.

@@ -441,6 +441,12 @@ PAGES[#PAGES + 1] = { key = "display", label = "Display", build = function(page)
   left:Check("Personal best in chat after a kill", function() return GetOpt("pbChat") end,
     function(v) SetOpt("pbChat", v) end,
     "After each boss kill, one line with your DPS (HPS as a healer) against your best for that boss, difficulty and spec. /cz pb lists them.")
+  left:Check("Training dummy results in chat", function() return GetOpt("dummyChat") end,
+    function(v) SetOpt("dummyChat", v) end,
+    "After a fight on a training dummy, one line with your DPS, your best today and your best for this spec. /cz dummy lists them.")
+  left:Check("Run benchmark in chat after a key", function() return GetOpt("benchChat") end,
+    function(v) SetOpt("benchChat", v) end,
+    "After a Mythic+ key, your DPS (HPS as a healer) over the run as a % of the top Warcraft Logs players of your spec in that dungeon. /cz bench shows it again.")
   left:Check("Deaths in chat after a wipe", function() return GetOpt("deathSummary") end,
     function(v) SetOpt("deathSummary", v) end,
     "After a wipe, who died in order, what killed them and when. Click a death on the Deaths meter for the last hits.")

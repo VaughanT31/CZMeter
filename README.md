@@ -16,6 +16,8 @@
 - **Your own row:** outlined and always on the list, even when you're below the cut.
 - **Personal bests** per boss, difficulty and spec, dungeon bosses included, with one chat line after each kill and `/cz pb` to list them.
 - **Death recap:** click a death for the last hits before it, and a short list of deaths in chat after a wipe.
+- **Training dummy practice:** your DPS, best today and best for the spec in chat after each dummy fight, with `/cz dummy` to list them.
+- **Run benchmark:** after a Mythic+ key, your DPS (HPS as a healer) as a % of the top players of your spec in that dungeon.
 - **Item level badges** next to each player, read once per key or raid out of combat and remembered between sessions.
 - **Light on your frame rate:** a few redraws a second in combat, and nothing at all out of combat unless something changed.
 
@@ -74,6 +76,9 @@ Automatic logging is off unless you turn it on. When CZ Meter starts the log, it
 | `/cz lock` | Lock or unlock every window |
 | `/cz test` | Test bars on or off |
 | `/cz report` | Post the first window's top 5 to group chat (`/cz report guild 10`, `say 3`); also **Report to chat** in the window menu |
+| `/cz pb` | Your personal bests for the spec you're in |
+| `/cz dummy` | Your training dummy fights for the spec you're in (`/cz dummy reset` clears them) |
+| `/cz bench` | Your last Mythic+ run against the top players of your spec |
 
 ## Good to know
 

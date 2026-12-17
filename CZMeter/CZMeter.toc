@@ -2,7 +2,7 @@
 ## Title: CZ Meter
 ## Notes: A light, modern damage meter built on Blizzard's own meter data. /cz
 ## Author: CtrlShift_Zed
-## Version: 0.7.0
+## Version: 0.8.0
 ## Category: CtrlShift_Zed
 ## IconTexture: Interface\AddOns\CZMeter\Media\icon
 ## SavedVariables: CZMeterDB
@@ -15,5 +15,7 @@ Window.lua
 Detail.lua
 Hover.lua
 Options.lua
+Benchmarks.lua
+Practice.lua
 Minimap.lua
 Core.lua

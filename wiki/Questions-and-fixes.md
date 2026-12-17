@@ -30,6 +30,14 @@ The window is set to grow with the number of rows. Drag its height with the grip
 
 Turn off a column you don't need (share is the widest) from **Columns** in the window menu, or make the window wider.
 
+**Why didn't my dummy fight count?**
+
+Fights under 20 seconds are shown in chat but don't count for a best, since short fights flatter burst. Only fights on a training dummy are saved.
+
+**Where do the run benchmark numbers come from?**
+
+From the top Warcraft Logs players of your spec in each Mythic+ dungeon this season. They ship with the addon and are refreshed with each update, so nothing is looked up while you play. Specs or dungeons without enough logs show no line.
+
 **Will it slow my game down?**
 
 It's built to be light: a few redraws a second in combat, and none out of combat unless something changed.

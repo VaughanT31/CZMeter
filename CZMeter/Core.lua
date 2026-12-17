@@ -6,7 +6,7 @@ local OPT_DEFAULTS = {
   combatUpdate = 0.25, wheel = 1, numbers = "short",
   autoLog = "off", logWarn = true, clearOnKey = false, clearOnInstance = false,
   minimapButton = true, minimapAngle = 200, hoverCard = true,
-  pbChat = true, deathSummary = true,
+  pbChat = true, deathSummary = true, dummyChat = true, benchChat = true,
   logRemindHours = 10, logSeconds = 0,
 }
 local PREFIX = "|cfff59e3bCZ Meter|r: "
@@ -245,6 +245,8 @@ local HELP = {
   "/cz lock  lock or unlock every window",
   "/cz test  fill the windows with test bars",
   "/cz pb  your personal bests for this spec",
+  "/cz dummy  your training dummy fights for this spec (dummy reset clears them)",
+  "/cz bench  your last Mythic+ run against the top players of your spec",
   "/cz report [group|guild|say] [1-10]  post the first window's top players to chat",
 }
 
@@ -274,6 +276,20 @@ SlashCmdList.CZMETER = function(msg)
         print(PREFIX .. "  " .. line)
       end
     end
+  elseif cmd == "dummy" or cmd == "dummy reset" then
+    if cmd == "dummy reset" then
+      ns.Practice.ResetDummy()
+      print(PREFIX .. "training dummy fights cleared for this spec.")
+      return
+    end
+    local lines, specName = ns.Practice.DummyLines()
+    if not lines then
+      print(PREFIX .. "no training dummy fights for " .. (specName or "this spec") .. " yet. Hit a dummy and they're saved when the fight ends.")
+    else
+      for _, line in ipairs(lines) do print(PREFIX .. line) end
+    end
+  elseif cmd == "bench" or cmd == "benchmark" then
+    print(PREFIX .. (CZMeterDB.lastBenchmark or "no run benchmark yet. Finish a Mythic+ key and it's worked out for your spec."))
   elseif cmd == "report" or cmd:match("^report ") then
     -- /cz report [group|guild|say] [count], from the first window
     local where, count = "group", 5
